@@ -1,0 +1,73 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::body})}">
+<body>
+  <div class="card">
+    <h2>Admin Dashboard</h2>
+
+    <h3>Edit Users</h3>
+    <table>
+      <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Save</th></tr>
+      <tr th:each="u : ${users}">
+        <td th:text="${u.id}">1</td>
+        <td>
+          <form th:id="${'user-form-' + u.id}" method="post"></form>
+          <input th:form="${'user-form-' + u.id}" name="u_name" th:value="${u.name}">
+        </td>
+        <td><input th:form="${'user-form-' + u.id}" name="u_email" th:value="${u.email}"></td>
+        <td><input th:form="${'user-form-' + u.id}" name="u_phone" th:value="${u.phone}"></td>
+        <td>
+          <input th:form="${'user-form-' + u.id}" type="hidden" name="u_id" th:value="${u.id}">
+          <button th:form="${'user-form-' + u.id}" name="update_user" type="submit">Save</button>
+        </td>
+      </tr>
+    </table>
+
+    <div class="panel-subsection">
+      <h3>Add Driver</h3>
+      <form method="post" th:object="${driverForm}" class="driver-form-grid">
+        <input th:field="*{name}" placeholder="Name" required>
+        <input th:field="*{phone}" placeholder="Phone" required>
+        <select th:field="*{location}">
+          <option value="Central Bus Stand">Central Bus Stand</option>
+          <option value="Chathiram Bus Stand">Chathiram Bus Stand</option>
+          <option value="Srirangam">Srirangam</option>
+          <option value="TVS Tollgate">TVS Tollgate</option>
+        </select>
+        <button name="add_driver" type="submit">Add Driver</button>
+      </form>
+    </div>
+
+    <div class="panel-subsection">
+      <h3>All Drivers</h3>
+      <table>
+        <tr><th>ID</th><th>Name</th><th>Phone</th><th>Location</th><th>Available</th><th>Earnings</th></tr>
+        <tr th:each="driver : ${drivers}">
+          <td th:text="${driver.id}">1</td>
+          <td th:text="${driver.name}">Name</td>
+          <td th:text="${driver.phone}">Phone</td>
+          <td th:text="${driver.location}">Location</td>
+          <td th:text="${driver.isAvailable ? 'Yes' : 'No'}">No</td>
+          <td th:text="${'₹' + driver.earnings}">₹0</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="panel-subsection">
+      <h3>All Rides</h3>
+      <table>
+        <tr><th>User</th><th>Driver</th><th>Pickup</th><th>Time</th><th>Fare</th><th>Status</th></tr>
+        <tr th:if="${#lists.isEmpty(rides)}">
+          <td colspan="6">No rides yet.</td>
+        </tr>
+        <tr th:each="r : ${rides}">
+          <td th:text="${r.user != null ? r.user.name : 'TBD'}">User</td>
+          <td th:text="${r.driver != null ? r.driver.name : 'TBD'}">Driver</td>
+          <td th:text="${r.pickup}">Pickup</td>
+          <td th:text="${r.time != null ? #temporals.format(r.time, 'dd-MM-yyyy HH:mm') : '-'}">Time</td>
+          <td th:text="${'₹' + r.fare}">₹0</td>
+          <td th:classappend="'badge-' + ${#strings.toLowerCase(r.status)}" th:text="${r.status}">PENDING</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

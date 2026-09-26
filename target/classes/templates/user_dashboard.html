@@ -1,0 +1,42 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::body})}">
+<body>
+  
+  <div style="background: var(--surface); padding: 4rem 1.5rem 8rem 1.5rem; text-align: center;">
+    <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem; font-weight: 800;">Hi, <span th:text="${session.user_name}">User</span></h2>
+    <div class="stat-box" style="margin-top: 1rem; border-top-color: var(--primary);">
+      <div class="stat-label">Wallet Balance</div>
+      <div class="stat-value" th:text="'₹' + ${wallet}">₹0</div>
+    </div>
+  </div>
+
+  <div class="search-card-wrapper">
+    <div class="search-card">
+      <h3 style="margin-top: 0;">Request a Ride</h3>
+      <form method="post" style="box-shadow: none; padding: 0; border: none; margin-bottom: 0;">
+        <label>Pickup Location</label>
+        <select name="pickup" required>
+          <option th:each="fareEntry : ${fares}" th:value="${fareEntry.key}" th:text="${fareEntry.key}"></option>
+        </select>
+        <label>Date & Time</label>
+        <input type="datetime-local" name="time" required>
+        <button class="btn btn-primary" style="width: 100%;">Request Ride</button>
+      </form>
+    </div>
+  </div>
+
+  <div style="max-width: 800px; margin: 0 auto 4rem auto; padding: 0 1.5rem;">
+    <h3 style="margin-bottom: 1.5rem;">Available Drivers</h3>
+    <div class="grid">
+      <div th:if="${#maps.isEmpty(avail)}" style="color: var(--text-muted); grid-column: 1 / -1;">No drivers currently available.</div>
+      <div class="grid-item" th:each="entry : ${avail}" style="flex-direction: row; align-items: center; gap: 1rem; padding: 1rem;">
+        <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--accent-success); flex-shrink: 0;"></div>
+        <div>
+          <h3 style="margin: 0; font-size: 1rem;" th:text="${entry.value}">Driver Name</h3>
+          <p style="margin: 0; font-size: 0.8rem;" th:text="${entry.key}">Location</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</body>
+</html>

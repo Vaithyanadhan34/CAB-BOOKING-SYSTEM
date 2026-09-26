@@ -1,0 +1,48 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::body})}">
+<body>
+  
+  <div style="background: var(--surface); padding: 4rem 1.5rem 4rem 1.5rem; text-align: center;">
+    <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem; font-weight: 800;">Driver: <span th:text="${session.driver_name}">Driver</span></h2>
+    <div class="stat-box" style="margin-top: 1rem;">
+      <div class="stat-label">Total Earnings</div>
+      <div class="stat-value" th:text="'₹' + ${earnings}">₹0</div>
+    </div>
+    <form method="post" style="margin-top: 2rem; box-shadow: none; border: none; background: transparent; padding: 0;">
+      <button name="toggle" class="btn" style="border-radius: 999px; font-weight: 600;" type="submit" th:classappend="${available} ? 'btn-ghost' : 'btn-primary'" th:text="${available} ? 'Go Offline' : 'Go Online'"></button>
+    </form>
+  </div>
+
+  <div class="container">
+    <div class="grid">
+      <div>
+        <h3 style="margin-bottom: 1.5rem;">Pending Requests</h3>
+        <div th:if="${#lists.isEmpty(pending)}" style="color: var(--text-muted);">No pending rides at the moment.</div>
+        <div th:each="r : ${pending}" class="card" style="padding: 1.5rem;">
+          <h4 th:text="${r.pickup}" style="margin-top: 0; margin-bottom: 0.5rem;">Pickup</h4>
+          <p style="margin: 0; color: var(--text-muted); font-size: 0.875rem;" th:text="${r.time != null ? #temporals.format(r.time, 'dd-MM-yyyy HH:mm') : '-'}">Time</p>
+          <p style="margin: 0.5rem 0; font-weight: 500;" th:text="${r.user.name + ' (' + r.user.phone + ')'}">User Info</p>
+          <form method="post" style="box-shadow: none; padding: 0; border: none; margin-bottom: 0; margin-top: 1rem;">
+            <button name="assign" th:value="${r.id}" type="submit" class="btn btn-primary" style="width: 100%;">Accept Ride</button>
+          </form>
+        </div>
+      </div>
+      
+      <div th:if="${current != null}">
+        <h3 style="margin-bottom: 1.5rem;">Current Ride</h3>
+        <div class="card" style="padding: 1.5rem; border: 2px solid var(--primary);">
+          <div class="badge-assigned" style="margin-bottom: 1rem;">In Progress</div>
+          <h4 th:text="${current.pickup}" style="margin-top: 0; margin-bottom: 0.5rem;">Pickup</h4>
+          <p style="margin: 0; color: var(--text-muted); font-size: 0.875rem;" th:text="${current.time != null ? #temporals.format(current.time, 'dd-MM-yyyy HH:mm') : '-'}">Time</p>
+          <p style="margin: 0.5rem 0; font-weight: 500;" th:text="${current.user.name}">User Info</p>
+          <div class="price" style="font-size: 1.5rem; font-weight: 700; color: var(--text); margin-bottom: 1.5rem;" th:text="'₹' + ${current.fare}">₹0</div>
+          
+          <form method="post" style="box-shadow: none; padding: 0; border: none; margin-bottom: 0;">
+            <button name="complete" th:value="${current.id}" class="btn btn-primary" type="submit" style="width: 100%; background: var(--accent-success);">Mark Completed</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</body>
+</html>

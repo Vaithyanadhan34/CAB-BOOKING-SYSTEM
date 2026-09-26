@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="layout(content)" lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KRCT Cab Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="header">
+        <div>
+          <p class="eyebrow">KRCT</p>
+          <h1>Cab Booking</h1>
+        </div>
+        <nav>
+          <a th:href="@{/}">Home</a>
+          <th:block th:if="${session.user_id != null}">
+            <a th:href="@{/user_dashboard}">Dashboard</a>
+            <a th:href="@{/user_history}">History</a>
+            <a th:href="@{/user_logout}">Logout</a>
+          </th:block>
+          <th:block th:if="${session.driver_id != null}">
+            <a th:href="@{/driver_dashboard}">Dashboard</a>
+            <a th:href="@{/driver_history}">Earnings</a>
+            <a th:href="@{/driver_logout}">Logout</a>
+          </th:block>
+          <th:block th:if="${session.admin != null}">
+            <a th:href="@{/admin_dashboard}">Admin</a>
+            <a th:href="@{/logout}">Logout</a>
+          </th:block>
+          <th:block th:if="${session.user_id == null and session.driver_id == null and session.admin == null}">
+            <a th:href="@{/user_login}">Login</a>
+          </th:block>
+          <a th:href="@{/help}">Help</a>
+        </nav>
+      </header>
+
+      <main class="container">
+        <section th:if="${success}" class="alert alert-success" th:text="${success}"></section>
+        <section th:if="${danger}" class="alert alert-danger" th:text="${danger}"></section>
+        <section th:if="${info}" class="alert alert-info" th:text="${info}"></section>
+        <section th:if="${warning}" class="alert alert-warning" th:text="${warning}"></section>
+        <div th:replace="${content}"></div>
+      </main>
+    </div>
+    <script th:src="@{/js/app.js}"></script>
+  </body>
+</html>

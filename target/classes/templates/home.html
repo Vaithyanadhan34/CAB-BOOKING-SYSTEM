@@ -1,0 +1,109 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::body})}">
+<body>
+  
+  <!-- A. Split-screen hero -->
+  <section class="hero-split">
+    <div class="hero-left">
+      <p class="eyebrow" style="color: var(--primary); font-weight: 600;">Campus Cab Booking</p>
+      <h2>Get where you're going, on time, every time</h2>
+      <p class="lead">Request rides, accept rides, and manage the fleet efficiently from one centralized platform.</p>
+      <div class="hero-actions">
+        <a th:href="@{/user_login}" class="btn">Book a Ride</a>
+        <a th:href="@{/driver_login}" class="btn-ghost" style="border-radius: 999px; padding: 0.75rem 1.75rem; font-weight: 600; display: inline-block;">Driver Login</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <!-- Simple geometric visual (Uber-style) -->
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="300" fill="transparent"/>
+        <!-- Road -->
+        <path d="M 0 250 L 400 250" stroke="#E5E7EB" stroke-width="2"/>
+        <path d="M 0 260 L 400 260" stroke="#E5E7EB" stroke-width="2" stroke-dasharray="10 10"/>
+        <!-- Car silhouette -->
+        <rect x="150" y="200" width="100" height="40" rx="10" fill="#2563EB"/>
+        <rect x="170" y="175" width="60" height="25" rx="5" fill="#1D4ED8"/>
+        <!-- Wheels -->
+        <circle cx="175" cy="240" r="15" fill="#111827"/>
+        <circle cx="225" cy="240" r="15" fill="#111827"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- B. Overlapping Search Card -->
+  <div class="search-card-wrapper">
+    <div class="search-card">
+      <h3 style="margin-top: 0; color: var(--text);">Request your next ride</h3>
+      <div th:if="${session.user_id == null}">
+        <p style="color: var(--text-muted);">Please log in to book a ride from any of our 4 campus pickup points.</p>
+        <a th:href="@{/user_login}" class="btn">Sign in to book</a>
+      </div>
+      <!-- If logged in, show a basic quick form redirecting to user dashboard or just a button since booking is on dashboard -->
+      <div th:if="${session.user_id != null}">
+        <p style="color: var(--text-muted);">You are logged in. Go to your dashboard to request a ride.</p>
+        <a th:href="@{/user_dashboard}" class="btn">Go to Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- C. Trust/Benefit Strip -->
+  <div class="trust-strip">
+    <div class="trust-item">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+      <span>Verified Drivers</span>
+    </div>
+    <div class="trust-item">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+      <span>Instant Wallet Refunds</span>
+    </div>
+    <div class="trust-item">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+      <span>4 Campus Pickup Points</span>
+    </div>
+    <div class="trust-item">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+      <span>24/7 Availability</span>
+    </div>
+  </div>
+
+  <!-- D. Fare Grid -->
+  <div style="max-width: 1000px; margin: 0 auto 4rem auto; padding: 0 1.5rem;">
+    <h3 style="margin-bottom: 1.5rem;">Available Pickup Points</h3>
+    <div class="grid">
+      <div class="grid-item" th:each="entry : ${@fareConfig.fares}">
+        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:24px; height:24px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+        <h3 th:text="${entry.key}">Location</h3>
+        <p>Fixed rate fare</p>
+        <div class="price" th:text="'₹' + ${entry.value}">₹0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- E. How it works -->
+  <div style="max-width: 1000px; margin: 0 auto 4rem auto; padding: 0 1.5rem;">
+    <h3 style="margin-bottom: 1.5rem;">How it works</h3>
+    <div class="grid">
+      <div class="grid-item" style="box-shadow: none;">
+        <h3 style="color: var(--primary);">1</h3>
+        <p style="color: var(--text); font-weight: 600; margin-bottom: 0.5rem;">Register</p>
+        <p>Sign up to get your campus wallet ready.</p>
+      </div>
+      <div class="grid-item" style="box-shadow: none;">
+        <h3 style="color: var(--primary);">2</h3>
+        <p style="color: var(--text); font-weight: 600; margin-bottom: 0.5rem;">Choose pickup</p>
+        <p>Select your location and time from the dashboard.</p>
+      </div>
+      <div class="grid-item" style="box-shadow: none;">
+        <h3 style="color: var(--primary);">3</h3>
+        <p style="color: var(--text); font-weight: 600; margin-bottom: 0.5rem;">Driver accepts</p>
+        <p>A driver is assigned to your ride instantly.</p>
+      </div>
+      <div class="grid-item" style="box-shadow: none;">
+        <h3 style="color: var(--primary);">4</h3>
+        <p style="color: var(--text); font-weight: 600; margin-bottom: 0.5rem;">Ride & pay</p>
+        <p>Fares are automatically deducted from your wallet.</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::body})}">
+<body>
+  <form method="post" class="panel form-panel">
+    <h2>Register</h2>
+    <label>Name</label><input name="name" placeholder="Name" required>
+    <label>Email</label><input name="email" placeholder="Email" type="email" required>
+    <label>Password</label><input name="password" type="password" placeholder="Password" required>
+    <label>Phone</label><input name="phone" placeholder="Phone" required>
+    <button type="submit">Sign Up</button>
+  </form>
+  <p class="muted"><a th:href="@{/user_login}">Already registered? Login</a></p>
+</body>
+</html>

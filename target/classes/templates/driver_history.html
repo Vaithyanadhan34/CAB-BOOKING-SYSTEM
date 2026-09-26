@@ -1,0 +1,28 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::body})}">
+<body>
+  <div class="card">
+    <h2>Your Ride History & Earnings</h2>
+    <table>
+      <tr>
+        <th>ID</th><th>Pickup</th><th>Time</th><th>Fare</th>
+        <th>Status</th><th>User</th>
+      </tr>
+      <tr th:if="${#lists.isEmpty(history)}">
+        <td colspan="6">No rides yet.</td>
+      </tr>
+      <tr th:each="r : ${history}">
+        <td th:text="${r.id}">1</td>
+        <td th:text="${r.pickup}">Pickup</td>
+        <td th:text="${r.time != null ? #temporals.format(r.time, 'dd-MM-yyyy HH:mm') : '-'}">Time</td>
+        <td th:text="${'₹' + r.fare}">₹0</td>
+        <td th:classappend="'badge-' + ${#strings.toLowerCase(r.status)}" th:text="${r.status}">PENDING</td>
+        <td th:text="${r.user != null ? r.user.name : 'TBD'}">TBD</td>
+      </tr>
+      <tr>
+        <th colspan="5">Total Earnings</th>
+        <th th:text="${'₹' + total}">₹0</th>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>

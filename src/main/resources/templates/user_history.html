@@ -1,0 +1,41 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::body})}">
+<body>
+  <div class="card">
+    <h2>Your Rides</h2>
+    <p class="muted">Wallet balance: ₹<span th:text="${wallet}">0</span></p>
+
+    <table>
+      <tr>
+        <th>ID</th><th>Pickup</th><th>Time</th><th>Fare</th>
+        <th>Status</th><th>Driver</th><th>Action</th>
+      </tr>
+      <tr th:if="${#lists.isEmpty(rides)}">
+        <td colspan="7">No rides yet.</td>
+      </tr>
+      <tr th:each="r : ${rides}">
+        <td th:text="${r.id}">1</td>
+        <td th:text="${r.pickup}">Pickup</td>
+        <td th:text="${r.time != null ? #temporals.format(r.time, 'dd-MM-yyyy HH:mm') : '-'}">Time</td>
+        <td th:text="${'₹' + r.fare}">₹0</td>
+        <td th:classappend="'badge-' + ${#strings.toLowerCase(r.status)}" th:text="${r.status}">PENDING</td>
+        <td th:text="${r.driver != null ? r.driver.name : 'TBD'}">TBD</td>
+        <td>
+          <form th:if="${r.status == T(com.krct.cab.model.RideStatus).PENDING}" th:action="@{/user_cancel/{id}(id=${r.id})}" method="post" class="inline-form">
+            <button class="btn" type="submit">Cancel (100% refund)</button>
+          </form>
+          <div th:if="${r.status == T(com.krct.cab.model.RideStatus).ASSIGNED}" class="action-group">
+            <form th:action="@{/user_complete/{id}(id=${r.id})}" method="post" class="inline-form">
+              <button class="btn" type="submit">Complete</button>
+            </form>
+            <form th:action="@{/user_cancel/{id}(id=${r.id})}" method="post" class="inline-form">
+              <button class="btn" type="submit">Cancel (50% refund)</button>
+            </form>
+          </div>
+          <span th:if="${r.status == T(com.krct.cab.model.RideStatus).COMPLETED}">Completed</span>
+          <span th:if="${r.status == T(com.krct.cab.model.RideStatus).CANCELLED}">Cancelled</span>
+        </td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>

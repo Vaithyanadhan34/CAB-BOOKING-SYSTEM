@@ -1,0 +1,17 @@
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::body})}">
+<body>
+    <section class="panel error-panel">
+        <h2>Oops, something went wrong!</h2>
+        <p>We could not complete that request.</p>
+        <p class="muted" th:text="${errorMessage ?: error}">Internal Server Error</p>
+        <details th:if="${debugEnabled}">
+            <summary>Technical details</summary>
+            <div class="stack-trace">
+                <p><strong>Exception:</strong> <span th:text="${exceptionClass}">Exception</span></p>
+                <pre th:text="${stackTrace}"></pre>
+            </div>
+        </details>
+        <p><a th:href="@{/}">Go Home</a></p>
+    </section>
+</body>
+</html>
